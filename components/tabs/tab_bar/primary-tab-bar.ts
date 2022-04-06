@@ -12,7 +12,7 @@ import {styles as sharedStyles} from './lib/shared-styles.css';
 
 declare global {
   interface HTMLElementTagNameMap {
-    'md-primary-tab-bar': PrimaryTabBar;
+    'md-primary-tab-bar': MdPrimaryTabBar;
   }
 }
 

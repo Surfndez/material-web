@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {ClassInfo} from 'lit/directives/class-map';
+import {html, TemplateResult} from 'lit';
+import {ClassInfo, classMap} from 'lit/directives/class-map';
 
 import {SecondaryTab} from '../../tab/lib/secondary-tab';
 import {MdSecondaryTab} from '../../tab/secondary-tab';
@@ -19,18 +20,23 @@ export class SecondaryTabBar extends TabBar {
     };
   }
 
+  protected override renderTabScroller(classes: ClassInfo): TemplateResult {
+    return html`<md-tab-scroller class="${
+        classMap(classes)}"><slot></slot></md-tab-scroller>`;
+  }
+
   // TODO(sorvell): probably want to memoize this and use a `slotChange` event
   protected getTabs() {
     return (this.tabsSlot as HTMLSlotElement)
                .assignedNodes({flatten: true})
                .filter((e: Node) => e instanceof SecondaryTab) as
-        MdSecondaryTab[];
+        SecondaryTab[];
   }
 
   protected getActiveTabIndex() {
     const tabElements = this.getTabs();
     const activeElement =
-        (this.getRootNode() as ShadowRoot).activeElement as MdSecondaryTab;
+        (this.getRootNode() as ShadowRoot).activeElement as SecondaryTab;
     return tabElements.indexOf(activeElement);
   }
 }

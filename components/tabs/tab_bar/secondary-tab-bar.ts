@@ -13,7 +13,7 @@ import {styles as sharedStyles} from './lib/shared-styles.css';
 
 declare global {
   interface HTMLElementTagNameMap {
-    'md-secondary-tab-bar': SecondaryTabBar;
+    'md-secondary-tab-bar': MdSecondaryTabBar;
   }
 }
 
