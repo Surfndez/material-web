@@ -29,7 +29,7 @@ $dark-theme: tokens.md-comp-navigation-bar-values(
   @if shadow-dom.$css-selector-fallback-declarations {
     @include theme-styles($theme);
   }
-  $theme: theme.create-theme-vars($theme, 'navigation-tab');
+  $theme: theme.create-theme-vars($theme, 'navigation-bar');
 
   @include theme.emit-theme-vars($theme);
 }
@@ -41,7 +41,7 @@ $dark-theme: tokens.md-comp-navigation-bar-values(
     $require-all: false
   );
 
-  $theme: theme.create-theme-vars($theme, 'navigation-tab');
+  $theme: theme.create-theme-vars($theme, 'navigation-bar');
 
   @include _icon-size(map.get($theme, icon-size));
   @include _active-icon-color(
